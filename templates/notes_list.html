@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sandbox Notes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { margin-bottom: 0.25rem; }
+    .meta { color: #666; margin-bottom: 1.5rem; }
+    .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
+    .note h3 { margin: 0 0 0.5rem; }
+    a.btn { display: inline-block; background: #1a2540; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
+    form.search { margin: 1.5rem 0 1rem; }
+    form.search input[type=search] { width: 100%; padding: 0.5rem 0.75rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Sandbox Notes</h1>
+  <p class="meta"><a href="{{ url_for('home') }}">&larr; Home</a> &middot; <a href="{{ url_for('new_note') }}">+ New note</a></p>
+
+  <form class="search" method="get" action="{{ url_for('list_notes') }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search notes…" autofocus>
+  </form>
+
+  <h2>{% if q %}Results for "{{ q }}" ({{ notes|length }}){% else %}Your notes ({{ notes|length }}){% endif %}</h2>
+  {% if notes %}
+    {% for note in notes %}
+      <div class="note">
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.body }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    {% if q %}
+      <p>No notes match "{{ q }}".</p>
+    {% else %}
+      <p>No notes yet.</p>
+    {% endif %}
+  {% endif %}
+</body>
+</html>

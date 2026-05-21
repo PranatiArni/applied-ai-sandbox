@@ -37,6 +37,20 @@ def create_app() -> Flask:
     def home():
         return render_template("home.html", notes=app.notes)
 
+    @app.route("/notes")
+    def list_notes():
+        q = (request.args.get("q") or "").strip()
+        if q:
+            needle = q.lower()
+            notes = [
+                n for n in app.notes
+                if needle in (n.get("title") or "").lower()
+                or needle in (n.get("body") or "").lower()
+            ]
+        else:
+            notes = list(app.notes)
+        return render_template("notes_list.html", notes=notes, q=q)
+
     @app.route("/notes/new", methods=["GET", "POST"])
     def new_note():
         if request.method == "POST":
