@@ -8,6 +8,23 @@ from __future__ import annotations
 from flask import Flask, render_template, request, redirect, url_for
 
 
+def parse_tags(raw: str | None) -> list[str]:
+    """Turn a comma-separated tag string into a clean list.
+
+    Trims whitespace, drops empties, lowercases, dedupes (first-seen wins).
+    """
+    if not raw:
+        return []
+    seen: set[str] = set()
+    out: list[str] = []
+    for token in raw.split(","):
+        tag = token.strip().lower()
+        if tag and tag not in seen:
+            seen.add(tag)
+            out.append(tag)
+    return out
+
+
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config["SECRET_KEY"] = "sandbox-not-a-real-secret"
